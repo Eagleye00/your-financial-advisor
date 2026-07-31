@@ -1,11 +1,13 @@
 spring:
   application: { name: financial-advisor-api }
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/financial_advisor}
-    username: ${SPRING_DATASOURCE_USERNAME:financial_advisor}
-    password: ${SPRING_DATASOURCE_PASSWORD:financial_advisor}
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:financial_advisor;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:org.h2.Driver}
   jpa: { open-in-view: false, hibernate: { ddl-auto: validate } }
-  flyway: { enabled: true }
+  flyway:
+    enabled: ${SPRING_FLYWAY_ENABLED:true}
 server: { shutdown: graceful, forward-headers-strategy: framework }
 management:
   endpoints: { web: { exposure: { include: health, info } } }
