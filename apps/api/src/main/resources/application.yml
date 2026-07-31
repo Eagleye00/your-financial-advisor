@@ -1,0 +1,16 @@
+spring:
+  application: { name: financial-advisor-api }
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/financial_advisor}
+    username: ${SPRING_DATASOURCE_USERNAME:financial_advisor}
+    password: ${SPRING_DATASOURCE_PASSWORD:financial_advisor}
+  jpa: { open-in-view: false, hibernate: { ddl-auto: validate } }
+  flyway: { enabled: true }
+server: { shutdown: graceful, forward-headers-strategy: framework }
+management:
+  endpoints: { web: { exposure: { include: health, info } } }
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:ZmFrZS1kZXZlbG9wbWVudC1zZWNyZXQtdGhhdC1tdXN0LWJlLXJlcGxhY2Vk}
+    access-token-minutes: 15
+    refresh-token-days: 30
